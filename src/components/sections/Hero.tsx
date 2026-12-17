@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Person } from "@/types/portfolio";
 
 interface HeroProps {
@@ -7,99 +7,107 @@ interface HeroProps {
 }
 
 export function Hero({ person }: HeroProps) {
-  const [first, middle, last] = person.name.split(" ");
+  const words = person.name.split(" ");
+  const last = words.pop();
+  const firstLine = words.join(" ");
 
   return (
-    <div className="relative mx-auto grid max-w-[90rem] grid-cols-1 gap-y-12 px-5 pb-16 pt-28 sm:px-8 md:pt-32 lg:min-h-[min(100svh,62rem)] lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:px-12 lg:pb-20">
-      {/* ── Copy ─────────────────────────────── */}
-      <div className="lg:col-span-7">
-        <p className="intro eyebrow text-muted" style={{ "--i": 0 } as React.CSSProperties}>
-          {person.role} <span aria-hidden="true" className="mx-2">·</span> {person.specialisms[0]}
-        </p>
-
-        <div className="relative mt-6 sm:mt-8">
+    <div className="relative">
+      <div className="relative mx-auto grid max-w-[90rem] grid-cols-1 gap-y-14 px-5 pb-16 pt-28 sm:px-8 md:pt-32 lg:min-h-[min(100svh,58rem)] lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:px-12 lg:pb-20">
+        {/* ── Copy ─────────────────────────────── */}
+        <div className="flex flex-col justify-center lg:col-span-7">
           <p
-            className="intro script absolute left-[46%] top-[0.15em] z-10 text-[2.6rem] text-cocoa sm:left-[50%] sm:text-6xl lg:left-[52%] lg:top-[0.35em] lg:text-7xl"
-            style={{ "--i": 1 } as React.CSSProperties}
-            aria-hidden="true"
+            className="intro inline-flex w-fit items-center gap-2.5 rounded-full border border-cocoa/15 bg-mist/70 py-1.5 pl-2 pr-4 text-[0.72rem] font-medium tracking-wide text-cocoa"
+            style={{ "--i": 0 } as React.CSSProperties}
           >
-            {person.greeting.replace(/,.*/, ",")}
+            <span className="size-2 rounded-full bg-clay" aria-hidden="true" />
+            {person.role} · {person.specialisms[0]}
           </p>
-          <h1
-            className="intro display text-[clamp(3.4rem,9.4vw,8.4rem)] uppercase text-ink"
-            style={{ "--i": 1 } as React.CSSProperties}
-          >
-            <span className="sr-only">{person.greeting}{" "}</span>
-            <span className="block">{first}</span>{" "}
-            <span className="block pl-[0.55em]">{middle}</span>{" "}
-            <span className="block pl-[1.1em] normal-case italic text-cocoa">{last}</span>
+
+          <h1 className="intro mt-8 text-ink" style={{ "--i": 1 } as React.CSSProperties}>
+            <span className="script block text-[clamp(1.4rem,2.4vw,2rem)] text-clay">
+              {person.greeting}
+            </span>{" "}
+            <span className="display mt-3 block text-[clamp(2.7rem,6.6vw,6.2rem)]">{firstLine}</span>{" "}
+            <span className="script block pl-[0.06em] text-[clamp(2.9rem,7vw,6.6rem)] leading-[1.02] text-cocoa">
+              {last}
+            </span>
           </h1>
-        </div>
 
-        <div
-          className="intro mt-10 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end lg:mt-14 lg:max-w-2xl"
-          style={{ "--i": 2 } as React.CSSProperties}
-        >
-          <p className="max-w-md text-[1.05rem] leading-relaxed text-muted">{person.intro}</p>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a
-              href="#internship"
-              className="group inline-flex items-center gap-3 rounded-full bg-cocoa px-6 py-3 text-sm tracking-wide text-paper transition-colors duration-300 hover:bg-ink"
-            >
-              See my work
-              <ArrowDown
-                aria-hidden="true"
-                className="size-4 transition-transform duration-500 ease-(--ease-soft) group-hover:translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </a>
-            <a
-              href="#contact"
-              className="text-sm tracking-wide text-ink underline decoration-ink/30 underline-offset-[6px] transition-colors hover:decoration-ink"
-            >
-              Get in touch
-            </a>
+          <div
+            className="intro mt-9 max-w-xl"
+            style={{ "--i": 2 } as React.CSSProperties}
+          >
+            <p className="text-[1.05rem] leading-[1.8] text-muted">{person.intro}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
+              <a
+                href="#internship"
+                className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-6 pr-3.5 text-sm font-medium text-paper transition-colors duration-300 hover:bg-cocoa"
+              >
+                See my work
+                <span className="flex size-7 items-center justify-center rounded-full bg-paper/15 transition-transform duration-500 ease-(--ease-soft) group-hover:translate-y-0.5">
+                  <ArrowDown aria-hidden="true" className="size-3.5" strokeWidth={2} />
+                </span>
+              </a>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3.5 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink"
+              >
+                Get in touch
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-500 ease-(--ease-soft) group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ── Portrait composition ─────────────── */}
-      <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:col-span-5 lg:max-w-none lg:pl-6">
-        <div
-          aria-hidden="true"
-          className="absolute -right-5 top-[14%] bottom-[-6%] w-[78%] bg-linen sm:-right-8 lg:right-[-3rem]"
-        />
-        <figure className="relative">
-          <div className="intro-image relative aspect-[3/4] overflow-hidden rounded-t-full">
-            <Image
-              src={person.portrait.src}
-              alt={person.portrait.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 88vw"
-              className="object-cover object-[50%_30%]"
+        {/* ── Portrait: arch window, figure fades into its base ── */}
+        <div className="relative mx-auto w-full max-w-[24rem] sm:max-w-[27rem] lg:col-span-5 lg:max-w-[30rem]">
+          <figure className="relative aspect-[4/5]">
+            {/* offset outline */}
+            <div
+              aria-hidden="true"
+              className="intro absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-t-full border border-cocoa/25"
+              style={{ "--i": 2 } as React.CSSProperties}
             />
-          </div>
-          <figcaption className="absolute -left-3 bottom-10 hidden origin-bottom-left -rotate-90 eyebrow text-[0.62rem] text-muted sm:block lg:-left-6">
-            Early childhood · Pre-primary
-          </figcaption>
-        </figure>
+            {/* the arch */}
+            <div className="intro-image absolute inset-0 overflow-hidden rounded-t-full bg-olive shadow-[0_40px_80px_-40px_rgb(43_36_33/0.6)]">
+              <div aria-hidden="true" className="grain absolute inset-0 opacity-60" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-[10%] top-[8%] bottom-0 rounded-t-full border border-paper/15"
+              />
+              <Image
+                src={person.cutout.src}
+                alt={person.cutout.alt}
+                width={person.cutout.width}
+                height={person.cutout.height}
+                preload
+                sizes="(min-width: 1024px) 34rem, (min-width: 640px) 30rem, 96vw"
+                className="absolute bottom-[7%] left-1/2 w-[112%] max-w-none -translate-x-1/2"
+              />
+            </div>
+          </figure>
 
-        {/* Stat roundels — echo the reference's "key stats" circles */}
-        <ul className="relative -mt-12 flex justify-center gap-3 sm:gap-4 lg:-ml-16 lg:justify-start">
-          {person.stats.map((stat, i) => (
-            <li
-              key={stat.label}
-              className="intro flex size-[6.25rem] flex-col items-center justify-center rounded-full bg-mist text-center shadow-[0_10px_30px_-12px_rgb(82_63_56/0.35)] sm:size-28"
-              style={{ "--i": 3 + i } as React.CSSProperties}
-            >
-              <span className="font-serif text-[1.35rem] leading-none text-ink sm:text-2xl">{stat.value}</span>
-              <span className="mt-1.5 max-w-[5.5rem] text-[0.6rem] uppercase leading-tight tracking-[0.12em] text-muted">
-                {stat.label}
-              </span>
-            </li>
-          ))}
-        </ul>
+          {/* Stats — a single row overlapping the arch's base */}
+          <ul className="relative z-10 mx-auto -mt-12 flex w-[94%] justify-between gap-2.5 sm:gap-3">
+            {person.stats.map((stat, i) => (
+              <li
+                key={stat.label}
+                className="intro flex flex-1 flex-col rounded-2xl bg-mist px-3 py-3.5 shadow-[0_18px_40px_-18px_rgb(43_36_33/0.45)] sm:px-4"
+                style={{ "--i": 3 + i } as React.CSSProperties}
+              >
+                <span className="text-[1.1rem] font-semibold leading-none tracking-tight text-ink sm:text-[1.4rem]">
+                  {stat.value}
+                </span>
+                <span className="mt-1.5 text-[0.68rem] leading-snug text-muted">{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { About as AboutContent } from "@/types/portfolio";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 interface AboutProps {
   about: AboutContent;
@@ -13,17 +14,16 @@ export function About({ about }: AboutProps) {
       <div className="mx-auto grid max-w-[90rem] gap-14 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-12 lg:gap-x-10 lg:px-12">
         {/* Heading — bold sans + script, a direct nod to the reference's "ABOUT ME" slide */}
         <div className="lg:col-span-5">
-          <h2 id="about-heading" className="reveal relative inline-block">
-            <span className="block font-sans text-[clamp(3.2rem,8vw,6rem)] font-semibold uppercase leading-[0.85] tracking-[-0.01em] text-ink">
-              About
-            </span>{" "}
-            <span className="script absolute -bottom-9 right-[-0.6em] text-[clamp(3.6rem,8vw,6.2rem)] text-cocoa">
-              me
-            </span>
+          <SectionLabel index="01" className="text-muted">
+            Introduction
+          </SectionLabel>
+          <h2 id="about-heading" className="reveal mt-8 flex items-baseline gap-[0.22em] text-[clamp(3rem,7vw,5.6rem)]">
+            <span className="display text-ink">About</span>{" "}
+            <span className="script text-clay">me</span>
           </h2>
 
-          <div className="relative mt-20 hidden lg:block">
-            <figure className="reveal-image relative ml-auto aspect-[9/16] w-[62%] overflow-hidden">
+          <div className="relative mt-14 hidden lg:block">
+            <figure className="reveal-image relative ml-auto aspect-[9/16] w-[62%] overflow-hidden rounded-[1.75rem]">
               <Image
                 src={tall.src}
                 alt={tall.alt}
@@ -36,10 +36,10 @@ export function About({ about }: AboutProps) {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
-          <p className="reveal font-serif text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.2] text-ink">
-            <span className="italic">“</span>
+          <p className="reveal text-[clamp(1.4rem,2.7vw,2.15rem)] font-light leading-[1.4] tracking-[-0.02em] text-ink">
+            <span className="font-semibold text-clay">“</span>
             {about.lead}
-            <span className="italic">”</span>
+            <span className="font-semibold text-clay">”</span>
           </p>
 
           <div className="mt-10 space-y-5 text-[1.02rem] leading-[1.8] text-muted md:columns-2 md:gap-10 md:space-y-0 [&>p+p]:md:mt-0">
@@ -56,14 +56,14 @@ export function About({ about }: AboutProps) {
               <Image src={frame.src} alt={frame.alt} fill sizes="9rem" className="object-cover" />
             </figure>
             <blockquote className="reveal">
-              <p className="font-serif text-xl italic leading-snug text-cocoa sm:text-2xl">
+              <p className="text-lg font-light italic leading-snug text-cocoa sm:text-xl">
                 {about.quote}
               </p>
             </blockquote>
           </div>
 
           {/* Mobile-only image */}
-          <figure className="reveal-image relative mt-14 aspect-[4/5] overflow-hidden lg:hidden">
+          <figure className="reveal-image relative mt-14 aspect-[4/5] overflow-hidden rounded-[1.75rem] lg:hidden">
             <Image
               src={tall.src}
               alt={tall.alt}

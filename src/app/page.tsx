@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
+import { Ticker } from "@/components/sections/Ticker";
 import { Education } from "@/components/sections/Education";
 import { Internship } from "@/components/sections/Internship";
 import { Skills } from "@/components/sections/Skills";
@@ -70,6 +71,7 @@ export default function Home() {
       <main id="main" className="grain">
         <section id="home" aria-label="Introduction">
           <Hero person={person} />
+          <Ticker items={skills.core} />
           <About about={about} />
         </section>
         <Education education={education} />

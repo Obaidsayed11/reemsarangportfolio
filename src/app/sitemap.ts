@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(siteConfig.lastModified),
       changeFrequency: "monthly",
       priority: 1,
-      images: [absoluteUrl("/images/portrait.jpg")],
+      images: [absoluteUrl("/images/portrait-1.jpg")],
     },
   ];
 }

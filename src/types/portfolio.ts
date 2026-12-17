@@ -36,6 +36,8 @@ export interface Person {
   greeting: string;
   intro: string;
   portrait: PortfolioImage;
+  /** Background-removed portrait (transparent WebP) used in the hero. */
+  cutout: PortfolioImage;
   stats: Stat[];
 }
 

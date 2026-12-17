@@ -13,7 +13,7 @@ export const siteConfig = {
   shortName: portfolio.person.shortName,
   title: `${portfolio.person.name} · Pre-primary Educator Portfolio`,
   description:
-    "Teaching portfolio of Reem Furquan Sarang, a pre-primary educator pursuing the Early Childhood Education Programme (ECEP) at Bombay Teachers’ Training College, with seven years of private tutoring experience from Nursery to Senior KG.",
+    "Teaching portfolio of Reem Furquan Sarang, a pre-primary educator pursuing the Early Childhood Education Programme (ECEP) at Bombay Teachers’ Training College, with seven years of private tutoring experience from Nursery to 2nd Std.",
   keywords: [
     "Reem Furquan Sarang",
     "pre-primary teacher",

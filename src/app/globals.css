@@ -14,11 +14,13 @@
   --color-olive: #6e6254;
   --color-muted: #6b5e52;
   --color-cocoa: #523f38;
+  --color-clay: #a5704f;
   --color-ink: #2b2421;
 
-  --font-serif: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
-  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
+  /* One family, many voices: Poppins carries display, body and accents. */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-script: var(--font-sans);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -39,6 +41,7 @@
 
   body {
     font-family: var(--font-sans);
+    font-size: 0.97rem;
     font-feature-settings: "kern", "liga";
     text-rendering: optimizeLegibility;
   }
@@ -58,24 +61,27 @@
 /* ── Typographic utilities ───────────────────────────────────── */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
+/* Big headings: semibold, tightly tracked */
 @utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
+/* Accent words: light italic, the counter-voice to .display */
 @utility script {
-  font-family: var(--font-script);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-style: italic;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.03em;
   text-transform: none;
 }
 
@@ -168,5 +174,35 @@
   .mobile-menu[open] .menu-item {
     animation: rise 0.6s var(--ease-soft) both;
     animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+  }
+}
+
+/* Ticker band */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker 48s linear infinite;
+  }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ticker-row[aria-hidden="true"] {
+    display: none;
+  }
+  .ticker-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
   }
 }

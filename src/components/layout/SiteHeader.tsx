@@ -59,9 +59,12 @@ export function SiteHeader({ items, brand, email }: SiteHeaderProps) {
       <div className="mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:px-12">
         <a
           href="#home"
-          className="font-serif text-[0.95rem] uppercase tracking-[0.32em] text-ink"
+          className="group flex items-center gap-2.5 text-[1rem] font-semibold tracking-tight text-ink"
           aria-label={`${brand} — back to top`}
         >
+          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-cocoa text-[0.7rem] font-semibold tracking-normal text-paper transition-colors group-hover:bg-clay">
+            RS
+          </span>
           {brand}
         </a>
 
@@ -116,7 +119,7 @@ export function SiteHeader({ items, brand, email }: SiteHeaderProps) {
       >
         <div className="grain flex h-full flex-col px-6 pb-10 pt-5 sm:px-10">
           <div className="flex items-center justify-between">
-            <span className="font-serif text-[0.95rem] uppercase tracking-[0.32em]">{brand}</span>
+            <span className="text-[1rem] font-semibold tracking-tight">{brand}</span>
             <button
               type="button"
               onClick={closeMenu}
@@ -141,12 +144,12 @@ export function SiteHeader({ items, brand, email }: SiteHeaderProps) {
                     aria-current={active === item.id ? "location" : undefined}
                     className="flex items-baseline gap-4 border-b border-ink/10 py-3.5"
                   >
-                    <span className="w-6 font-serif text-sm italic text-muted">
+                    <span className="w-6 text-xs font-light text-clay">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`font-serif text-[1.7rem] leading-tight sm:text-4xl ${
-                        active === item.id ? "italic" : ""
+                      className={`text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-4xl ${
+                        active === item.id ? "text-clay" : ""
                       }`}
                     >
                       {item.label}
@@ -158,7 +161,7 @@ export function SiteHeader({ items, brand, email }: SiteHeaderProps) {
           </nav>
 
           <div className="mt-10 flex items-end justify-between gap-6">
-            <p className="script text-5xl text-cocoa" aria-hidden="true">
+            <p className="script text-4xl text-clay" aria-hidden="true">
               Reem
             </p>
             <a href={`mailto:${email}`} className="text-sm text-muted underline underline-offset-4">

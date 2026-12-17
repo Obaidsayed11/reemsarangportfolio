@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Download } from "lucide-react";
 import type { Contact as ContactContent } from "@/types/portfolio";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -21,16 +21,23 @@ export function Contact({ contact }: ContactProps) {
       className="relative overflow-hidden bg-cocoa text-paper"
     >
       <div className="mx-auto grid max-w-[90rem] gap-16 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:px-12">
-        {/* Circular portrait, bleeding off the left edge on desktop */}
+        {/* Cut-out portrait rising out of a ringed circle (echoes the hero's arch) */}
         <div className="relative lg:col-span-5">
-          <div className="reveal-image relative mx-auto aspect-square w-[78%] max-w-[26rem] overflow-hidden rounded-full ring-1 ring-paper/20 ring-offset-[14px] ring-offset-cocoa lg:-ml-[22%] lg:w-[120%] lg:max-w-[34rem]">
-            <Image
-              src={contact.image.src}
-              alt={contact.image.alt}
-              fill
-              sizes="(min-width: 1024px) 34rem, 78vw"
-              className="object-cover object-[50%_28%]"
+          <div className="reveal relative mx-auto aspect-square w-[78%] max-w-[26rem] lg:w-full lg:max-w-[30rem]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full bg-paper/10 ring-1 ring-paper/20 ring-offset-[14px] ring-offset-cocoa"
             />
+            {/* Taller than the circle, rounded only at the bottom, so the head breaks out of the top */}
+            <div className="absolute inset-x-0 bottom-0 top-[-30%] overflow-hidden rounded-b-full">
+              <Image
+                src={contact.image.src}
+                alt={contact.image.alt}
+                fill
+                sizes="(min-width: 1024px) 30rem, 78vw"
+                className="object-contain object-bottom drop-shadow-[0_20px_30px_rgb(0_0_0/0.25)]"
+              />
+            </div>
           </div>
         </div>
 
@@ -40,7 +47,7 @@ export function Contact({ contact }: ContactProps) {
           </SectionLabel>
 
           <h2 id="contact-heading" className="reveal mt-8">
-            <span className="script block text-5xl text-linen sm:text-6xl">Say hello —</span>{" "}
+            <span className="script block text-3xl text-linen sm:text-4xl">Say hello —</span>{" "}
             <span className="mt-2 block font-sans text-[clamp(2.2rem,5.4vw,4.4rem)] font-semibold uppercase leading-[0.95] tracking-tight">
               {contact.heading}
             </span>
@@ -60,7 +67,7 @@ export function Contact({ contact }: ContactProps) {
                   </span>
                   <span className="min-w-0">
                     <span className="eyebrow block text-[0.6rem] text-paper/60">{label}</span>
-                    <span className="mt-1 block truncate font-serif text-xl sm:text-2xl">{value}</span>
+                    <span className="mt-1 block truncate text-lg font-medium tracking-tight sm:text-xl">{value}</span>
                   </span>
                   <ArrowUpRight
                     aria-hidden="true"
@@ -76,8 +83,8 @@ export function Contact({ contact }: ContactProps) {
               </span>
               <span>
                 <span className="eyebrow block text-[0.6rem] text-paper/60">Location</span>
-                <span className="mt-1 block font-serif text-xl sm:text-2xl">
-                  {contact.location ?? <Placeholder className="mt-1">Location to be added</Placeholder>}
+                <span className="mt-1 block text-lg font-medium tracking-tight sm:text-xl">
+                  {contact.location ?? <Placeholder className="mt-1">Mumbai</Placeholder>}
                 </span>
               </span>
             </li>
@@ -87,9 +94,13 @@ export function Contact({ contact }: ContactProps) {
             {contact.cvUrl ? (
               <a
                 href={contact.cvUrl}
-                className="inline-flex items-center gap-3 rounded-full bg-paper px-7 py-3.5 text-sm tracking-wide text-cocoa transition-colors hover:bg-linen"
+                download="Reem-Furquan-Sarang-CV.pdf"
+                className="group inline-flex items-center gap-3 rounded-full bg-paper py-3.5 pl-7 pr-3.5 text-sm font-medium text-cocoa transition-colors hover:bg-linen"
               >
-                View my CV <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                Download my CV
+                <span className="flex size-7 items-center justify-center rounded-full bg-cocoa/10 transition-transform duration-500 ease-(--ease-soft) group-hover:translate-y-0.5">
+                  <Download aria-hidden="true" className="size-3.5" strokeWidth={2} />
+                </span>
               </a>
             ) : (
               <Placeholder>CV download to be added</Placeholder>

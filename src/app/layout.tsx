@@ -1,26 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Jost, Pinyon_Script } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const pinyon = Pinyon_Script({
-  variable: "--font-pinyon",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -75,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${bodoni.variable} ${jost.variable} ${pinyon.variable} antialiased`}
+      className={`${poppins.variable} antialiased`}
     >
       <body className="bg-paper text-ink">
         <a
